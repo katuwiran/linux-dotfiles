@@ -9,7 +9,6 @@
 # ┣ ┏┓┓┏┓┏┓┏┓┏┓┏┳┓┏┓┏┓╋  ┃┃┏┓┏┓┓┏┓┣┓┃┏┓┏     Environment variables,
 # ┗┛┛┗┗┛┗┛ ┗┛┛┗┛┗┗┗ ┛┗┗  ┗┛┗┻┛ ┗┗┻┗┛┗┗ ┛     prefixes, etc.
 #
-
 [environment]
 #===================#
 #   Desktop Stuff   #
@@ -17,7 +16,6 @@
 XDG_MENU_PREFIX     = "arch-"       # to fix missing default apps in KDE Dolphin
 LANG                = "en_US.UTF-8"
 LC_ALL              = "en_US.UTF-8"
-GDK_DEBUG           = "portals"     # to "suggest" apps to use the KDE file picker
 DG_MENU_PREFIX      = "arch-"
 
 #=============#
@@ -29,6 +27,9 @@ QT_QPA_PLATFORMTHEME_QT5            = "qt5ct"
 QT_QPA_PLATFORMTHEME                = "qt6ct"
 QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
 QT_AUTO_SCREEN_SCALE_FACTOR         = "1"
+GTK_USE_PORTAL                      = "1"
+GIO_USE_PORTAL                      = "1"
+GDK_DEBUG                           = "portals" # to "suggest" apps to use the KDE file picker
 
 #=================#
 #   Preferences   #
@@ -87,6 +88,8 @@ autostart = [
 	"kbuildsyscoca6",           # to generate dolphin's application preferences
 	"fish_add_path ~/bin/",     # add ~/bin to fish on startup (hack for now)
 	"fish_add_path ~/context/tex/texmf-linux-64/bin",
+	"/usr/lib/xdg-desktop-portal-umbriel",
+	"/usr/lib/xdg-desktop-portal-kde",
 
 	#==============#
 	#   Services   #
