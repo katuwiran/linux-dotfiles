@@ -8,27 +8,27 @@
 #===================#
 #   Media Buttons   #
 #===================#
-"XF86AudioRaiseVolume"  = { action = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01+",  allow_when_locked = true }
-"XF86AudioLowerVolume"  = { action = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01-",  allow_when_locked = true }
-"XF86AudioMute"         = { action = "spawn:wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",   allow_when_locked = true }
-"XF86AudioMicMute"      = { action = "spawn:wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
-"XF86AudioNext"         = "spawn:noctalia msg media next"
-"XF86AudioPrev"         = "spawn:noctalia msg media previous"
-"XF86AudioPlay"         = "spawn:noctalia msg media toggle"
-"XF86AudioStop"         = "spawn:noctalia msg media stop"
-"XF86MonBrightnessUp"   =  { action = "spawn:brightnessctl --class=backlight set +5%",  allow_when_locked = true }
-"XF86MonBrightnessDown" =  { action = "spawn:brightnessctl --class=backlight set 5%-",  allow_when_locked = true }
+"XF86AudioRaiseVolume"  = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01+",  allow_when_locked = true }
+"XF86AudioLowerVolume"  = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01-",  allow_when_locked = true }
+"XF86AudioMute"         = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",   allow_when_locked = true }
+"XF86AudioMicMute"      = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+"XF86AudioNext"         = "spawn noctalia msg media next"
+"XF86AudioPrev"         = "spawn noctalia msg media previous"
+"XF86AudioPlay"         = "spawn noctalia msg media toggle"
+"XF86AudioStop"         = "spawn noctalia msg media stop"
+"XF86MonBrightnessUp"   =  { action = "spawn brightnessctl --class=backlight set +5%",  allow_when_locked = true }
+"XF86MonBrightnessDown" =  { action = "spawn brightnessctl --class=backlight set 5%-",  allow_when_locked = true }
 
 #===========#
 #   Focus   #
 #===========#
-"Mod+Up"          = "window-focus-or-workspace-up"
-"Mod+Left"        = "window-focus-or-output-left"
-"Mod+Right"       = "window-focus-or-output-right"
-"Mod+Down"        = "window-focus-or-workspace-down"
-"Mod+Grave"       = "window-focus-next"
-"Mod+Shift+Grave" = "window-focus-previous"
-"Alt+Tab"         = { action = "window-focus-last", cooldown_ms = 100 }
+"Mod+Up"          = { action = "window-focus-or-workspace-up",   cooldown_ms = 200 }
+"Mod+Left"        = { action = "window-focus-or-output-left",    cooldown_ms = 200 }
+"Mod+Right"       = { action = "window-focus-or-output-right",   cooldown_ms = 200 }
+"Mod+Down"        = { action = "window-focus-or-workspace-down", cooldown_ms = 200 }
+"Mod+Grave"       = { action = "window-focus-next",              cooldown_ms = 200 }
+"Mod+Shift+Grave" = { action = "window-focus-previous",          cooldown_ms = 200 }
+"Alt+Tab"         = { action = "window-focus-last",              cooldown_ms = 200 }
 
 #==================#
 #   Focus, Mouse   #
@@ -62,3 +62,25 @@
 "Mod+Shift+Y"     = "window-toggle-pinned"
 "Mod+Shift+Space" = "window-toggle-floating"
 
+"Ctrl+Mod+D" = { action = "submap screencapture", repeat = false }
+"submap[screencapture],1" = { action = "spawn grim screenshot.png", submap = "reset" }
+"submap[screencapture],2" = { action = "submap region", repeat = false }
+"submap[screencapture],Escape" = "submap reset"
+"submap[region],R" = { action = "spawn grim -g \"$(slurp)\" screenshot.png", submap = "reset" }
+"submap[region],Escape" = "submap reset"
+
+# "Print" = "spawn sh -c 'grim - | wl-copy'"
+# "Mod+Shift+S" = { action = "spawn sh -c 'grim -g \"$(slurp)\" - | wl-copy'", repeat = false }
+"Print" = "spawn noctalia msg screenshot-region"
+
+#================#
+#   Workspaces   #
+#================#
+"Ctrl+Alt+Shift+Up"   = "workspace-previous"
+"Ctrl+Alt+Shift+I"    = "workspace-previous"
+"Ctrl+Alt+Shift+Down" = "workspace-next"
+"Ctrl+Alt+Shift+K"    = "workspace-next"
+"Ctrl+Alt+Shift+Mod+Up"   = "workspace-move-up"
+"Ctrl+Alt+Shift+Mod+I"    = "workspace-move-up"
+"Ctrl+Alt+Shift+Mod+Down" = "workspace-move-down"
+"Ctrl+Alt+Shift+Mod+K"    = "workspace-move-down"
